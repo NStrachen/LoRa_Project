@@ -1,0 +1,13 @@
+# data and runtime files (recreated automatically)
+collector/data.db*
+collector/collector_status.json*
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+collector/simulator_status.json*
+collector/sim.db*
+collector/sim_config.json*
+webapp/settings.json*

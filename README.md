@@ -1,18 +1,32 @@
-Meshmap: a program that simulates data from multiple buoys in the format we are expecting to recieve from the rs485 sensors on the LoRa nodes.
+# SWARM
 
-  To run, set a terminal directory to the Meshmap file.
-  enter: 
-    python simulate.py --reset
-  followed by:
-    python server.py
-  
-  A local host should open in your browser with the web app running.
-  simulate.py generates data for each buoy and puts it in the database that will be connected to the meshtastic network in the final product.
+See `Project Description` for an overview of the project.
 
+## software
 
-firmware: the custom meshtastic device firmware.
+Meshmap: the collector and web app that run on the Raspberry Pi. The collector receives buoy data over the LoRa mesh and saves it to a database. The web app shows it on a map and dashboard in your browser.
 
-  Current device: RAK4631
-  Enabled modules: RAK5802 rs485 serial module
+To run, open a terminal in the `software` folder and enter:
 
-  I use the PlatformIO extension in VScode to make changes to the files, build, & upload, the firmware to your RAK4631 module. You can also open a serial monitor to get the raw data off the node.
+```
+python3 run.py
+```
+
+To run it with simulated buoys instead of real hardware:
+
+```
+python3 run.py --simulate
+```
+
+The map opens in your browser at `http://localhost:8000`. Raspberry Pi setup and full instructions are in `software/README.txt`.
+
+## firmware
+
+The custom Meshtastic device firmware.
+
+- Current device: RAK11310
+- Enabled modules: RAK5802 RS485 serial module
+
+I use the PlatformIO extension in VS Code to make changes to the files, then build and upload the firmware to the RAK11310 module. You can also open a serial monitor to get the raw data off the node.
+
+The firmware is based on [Meshtastic](https://github.com/meshtastic/firmware). See `firmware/LICENSE` for its license.

@@ -1,0 +1,15 @@
+[Unit]
+Description=Meshmap - buoy collector + map
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/meshmap
+Environment=MESHMAP_TITLE=Buoy Network
+ExecStart=/usr/bin/python3 /home/pi/meshmap/run.py --no-browser
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
